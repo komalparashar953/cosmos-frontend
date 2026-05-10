@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmos | Futuristic Space Experience</title>
+    <meta name="description"
+        content="Explore the final frontier with our high-tech, futuristic space landing page featuring interactive galleries and timelines.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#05010d',
+                        light: '#f8fafc',
+                        primary: '#9333ea',
+                        secondary: '#4f46e5',
+                        accent: '#c084fc',
+                    },
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        space: ['Space Grotesk', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-dark text-light overflow-x-hidden font-outfit">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-300 px-6 py-4" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-10 h-10 bg-gradient-to-tr from-primary to-secondary rounded-full flex items-center justify-center">
+                    <span class="text-xl font-bold font-space">C</span>
+                </div>
+                <span class="text-2xl font-bold font-space tracking-wider">COSMOS</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#hero" class="hover:text-primary transition-colors">Home</a>
+                <a href="#astronaut" class="hover:text-primary transition-colors">Mission</a>
+                <a href="#timeline" class="hover:text-primary transition-colors">Timeline</a>
+                <a href="#gallery" class="hover:text-primary transition-colors">Gallery</a>
+            </div>
+            <button
+                class="px-6 py-2 bg-gradient-to-r from-primary to-secondary rounded-full font-semibold hover:shadow-[0_0_20px_rgba(147,51,234,0.5)] transition-all duration-300">Launch
+                App</button>
+        </div>
+    </nav>
+
+    <!-- Particles Background -->
+    <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center px-6 pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-40">
+            <img src="assets/nebula.png" alt="Deep Space Nebula" class="w-full h-full object-cover pulse-slow">
+        </div>
+        <div class="container max-w-7xl mx-auto relative z-10 text-center">
+            <h1 class="text-5xl md:text-8xl font-bold font-space mb-6 tracking-tight animate-fade-in-up">
+                EXPEDITION <span
+                    class="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">ZEUS</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-400 max-w-2xl mx-auto mb-10 animate-fade-in-up delay-200">
+                Witness the dawn of interstellar colonization and explore the uncharted territories of the Andromeda
+                galaxy.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up delay-400">
+                <a href="#astronaut"
+                    class="px-8 py-4 bg-primary text-white rounded-lg font-bold hover:bg-accent transition-all duration-300 flex items-center justify-center gap-2 group">
+                    Begin Journey
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="group-hover:translate-x-1 transition-transform">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                    </svg>
+                </a>
+                <a href="#timeline"
+                    class="px-8 py-4 bg-white/5 border border-white/10 rounded-lg font-bold hover:bg-white/10 transition-all duration-300 backdrop-blur-sm">
+                    View Roadmap
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Astronaut Section -->
+    <section id="astronaut" class="relative pt-24 pb-16 px-6 overflow-hidden min-h-screen flex flex-col justify-center">
+        <div class="container max-w-7xl mx-auto relative h-full">
+            <div class="text-center mb-6 reveal">
+                <h2 class="text-4xl md:text-6xl font-bold font-space uppercase">WHY PARTICIPATE?</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4"></div>
+            </div>
+
+            <div class="relative flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0 min-h-[600px]">
+                <!-- Left Info Cards -->
+                <div class="flex flex-col gap-8 w-full lg:w-1/3 z-20">
+                    <div class="glass-card p-6 rounded-2xl reveal-left info-card" data-tilt>
+                        <h3 class="text-xl font-bold mb-2 text-primary">Mentorship from Experts</h3>
+                        <p class="text-slate-400 text-sm">Gain invaluable insights and guidance from experienced
+                            technologists and domain experts.</p>
+                        <div class="connector-left"></div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl reveal-left info-card delay-200" data-tilt>
+                        <h3 class="text-xl font-bold mb-2 text-primary">Networking</h3>
+                        <p class="text-slate-400 text-sm">Connect with peers, professionals, and innovation leaders from
+                            across the nation.</p>
+                        <div class="connector-left"></div>
+                    </div>
+                </div>
+
+                <!-- Center Astronaut -->
+                <div class="relative w-full lg:w-2/5 flex justify-center items-center py-12 lg:py-0">
+                    <!-- Glowing Rings -->
+                    <div
+                        class="absolute w-[300px] h-[300px] md:w-[500px] md:h-[500px] rounded-full border border-primary/20 animate-spin-slow">
+                    </div>
+                    <div
+                        class="absolute w-[250px] h-[250px] md:w-[400px] md:h-[400px] rounded-full border border-secondary/30 animate-spin-reverse-slow">
+                    </div>
+                    <div
+                        class="absolute w-[200px] h-[200px] md:w-[350px] md:h-[350px] rounded-full border border-accent/10 animate-pulse">
+                    </div>
+
+                    <!-- Astronaut Image -->
+                    <div class="relative z-10 floating">
+                        <img src="assets/astronaut.png" alt="Astronaut"
+                            class="w-full max-w-[400px] drop-shadow-[0_0_50px_rgba(147,51,234,0.3)]">
+                    </div>
+                </div>
+
+                <!-- Right Info Cards -->
+                <div class="flex flex-col gap-8 w-full lg:w-1/3 z-20">
+                    <div class="glass-card p-6 rounded-2xl reveal-right info-card" data-tilt>
+                        <h3 class="text-xl font-bold mb-2 text-primary">Internship Opportunities</h3>
+                        <p class="text-slate-400 text-sm">Stand a chance to secure internships at top institutions and
+                            innovation labs.</p>
+                        <div class="connector-right"></div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl reveal-right info-card delay-200" data-tilt>
+                        <h3 class="text-xl font-bold mb-2 text-primary">Real-World Impact</h3>
+                        <p class="text-slate-400 text-sm">Contribute to meaningful challenges that aim to improve lives
+                            and systems at scale.</p>
+                        <div class="connector-right"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="pt-24 pb-16 px-6 bg-dark/50 relative overflow-hidden">
+        <div class="container max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-6xl font-bold font-space uppercase">HACKATHON SCHEDULE</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4"></div>
+            </div>
+
+            <div class="relative py-6 px-2 timeline-slider-container">
+                <div
+                    class="timeline-line absolute bottom-1/2 left-0 w-0 h-1 bg-gradient-to-r from-primary/20 via-primary to-secondary z-0 transition-all duration-1000">
+                </div>
+                <div class="flex overflow-x-auto gap-8 pb-12 no-scrollbar cursor-grab active:cursor-grabbing select-none"
+                    id="timeline-track">
+                    <!-- Timeline Item 1 -->
+                    <div class="flex-shrink-0 w-80 relative group timeline-item pt-8" data-index="0">
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition-all duration-300 group-hover:scale-150 group-hover:bg-primary group-hover:border-accent timeline-dot">
+                        </div>
+                        <div
+                            class="glass-card p-6 rounded-xl border border-white/5 group-hover:border-primary/50 transition-all duration-300 mt-6 relative translate-y-10 opacity-0 item-content">
+                            <h3 class="text-xl font-bold mb-4">Registrations and Idea Submission Open</h3>
+                            <span class="text-sm text-slate-400 font-mono">Thu, Jul 04, 2025</span>
+                        </div>
+                    </div>
+                    <!-- Timeline Item 2 -->
+                    <div class="flex-shrink-0 w-80 relative group timeline-item pt-8" data-index="1">
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition-all duration-300 group-hover:scale-150 group-hover:bg-primary group-hover:border-accent timeline-dot">
+                        </div>
+                        <div
+                            class="glass-card p-6 rounded-xl border border-white/5 group-hover:border-primary/50 transition-all duration-300 mt-6 relative translate-y-10 opacity-0 item-content">
+                            <h3 class="text-xl font-bold mb-4">Introductory and Problem Statement Explainer Session</h3>
+                            <span class="text-sm text-slate-400 font-mono">Thu, Jul 08, 2025</span>
+                        </div>
+                    </div>
+                    <!-- Timeline Item 3 -->
+                    <div class="flex-shrink-0 w-80 relative group timeline-item pt-8" data-index="2">
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition-all duration-300 group-hover:scale-150 group-hover:bg-primary group-hover:border-accent timeline-dot">
+                        </div>
+                        <div
+                            class="glass-card p-6 rounded-xl border border-white/5 group-hover:border-primary/50 transition-all duration-300 mt-6 relative translate-y-10 opacity-0 item-content">
+                            <h3 class="text-xl font-bold mb-4">Mentor-Mentee Connects - Begins</h3>
+                            <span class="text-sm text-slate-400 font-mono">Thu, Jul 08, 2025</span>
+                        </div>
+                    </div>
+                    <!-- Timeline Item 4 -->
+                    <div class="flex-shrink-0 w-80 relative group timeline-item pt-8" data-index="3">
+                        <div
+                            class="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-slate-800 border-2 border-slate-600 transition-all duration-300 group-hover:scale-150 group-hover:bg-primary group-hover:border-accent timeline-dot">
+                        </div>
+                        <div
+                            class="glass-card p-6 rounded-xl border border-white/5 group-hover:border-primary/50 transition-all duration-300 mt-6 relative translate-y-10 opacity-0 item-content">
+                            <h3 class="text-xl font-bold mb-4">Mentor-Mentee Connects - Ends</h3>
+                            <span class="text-sm text-slate-400 font-mono">Tue, Jul 16, 2025</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4 mb-4 reveal">
+                <h2 class="text-2xl md:text-3xl font-bold font-space uppercase text-primary/80">REWARDS AND BENEFITS
+                </h2>
+            </div>
+
+            <div class="flex justify-center gap-4 mt-8">
+                <button id="prev-timeline"
+                    class="p-3 rounded-full bg-white/5 border border-white/10 hover:bg-primary transition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                </button>
+                <button id="next-timeline"
+                    class="p-3 rounded-full bg-white/5 border border-white/10 hover:bg-primary transition-all duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m9 18 6-6-6-6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-32 px-6">
+        <div class="container max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-6xl font-bold font-space uppercase">Deep Space Gallery</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                <div class="gallery-item overflow-hidden rounded-2xl relative group reveal" data-tilt>
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1000"
+                        alt="Coding/Collaboration"
+                        class="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold">Innovation Desk</h4>
+                        <p class="text-sm text-slate-300">Turning ideas into interactive code.</p>
+                    </div>
+                    <div
+                        class="gallery-glow absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-40 transition-opacity duration-500 bg-gradient-to-tr from-primary to-accent">
+                    </div>
+                </div>
+                <div class="gallery-item overflow-hidden rounded-2xl relative group reveal delay-100 lg:row-span-2"
+                    data-tilt>
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1000"
+                        alt="Tech Interaction"
+                        class="w-full h-full min-h-[400px] object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold">Global Reach</h4>
+                        <p class="text-sm text-slate-300">Connecting minds across the globe.</p>
+                    </div>
+                    <div
+                        class="gallery-glow absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-40 transition-opacity duration-500 bg-gradient-to-tr from-primary to-accent">
+                    </div>
+                </div>
+                <div class="gallery-item overflow-hidden rounded-2xl relative group reveal delay-200" data-tilt>
+                    <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&q=80&w=1000"
+                        alt="VR Experience"
+                        class="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold">Future Realities</h4>
+                        <p class="text-sm text-slate-300">Exploring immersive digital frontiers.</p>
+                    </div>
+                    <div
+                        class="gallery-glow absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-40 transition-opacity duration-500 bg-gradient-to-tr from-primary to-accent">
+                    </div>
+                </div>
+                <div class="gallery-item overflow-hidden rounded-2xl relative group reveal delay-300" data-tilt>
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1000"
+                        alt="Team Workshop"
+                        class="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold">Co-Creation</h4>
+                        <p class="text-sm text-slate-300">Collaborative problem solving in action.</p>
+                    </div>
+                    <div
+                        class="gallery-glow absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-40 transition-opacity duration-500 bg-gradient-to-tr from-primary to-accent">
+                    </div>
+                </div>
+                <div class="gallery-item overflow-hidden rounded-2xl relative group reveal delay-400" data-tilt>
+                    <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&q=80&w=1000"
+                        alt="Seminar/Discussion"
+                        class="w-full h-[400px] object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <h4 class="text-xl font-bold">Knowledge Hub</h4>
+                        <p class="text-sm text-slate-300">Sharing insights with the next generation.</p>
+                    </div>
+                    <div
+                        class="gallery-glow absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-40 transition-opacity duration-500 bg-gradient-to-tr from-primary to-accent">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/5">
+        <div class="container max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-8 h-8 bg-gradient-to-tr from-primary to-secondary rounded-full flex items-center justify-center">
+                    <span class="text-sm font-bold font-space">C</span>
+                </div>
+                <span class="text-xl font-bold font-space tracking-wider">COSMOS</span>
+            </div>
+            <p class="text-slate-500 text-sm">© 2026 COSMOS EXPEDITIONS. ALL RIGHTS RESERVED.</p>
+            <div class="flex gap-6">
+                <a href="#" class="text-slate-500 hover:text-primary transition-colors">Twitter</a>
+                <a href="#" class="text-slate-500 hover:text-primary transition-colors">Discord</a>
+                <a href="#" class="text-slate-500 hover:text-primary transition-colors">Github</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cursor Follower -->
+    <div id="cursor-outline"
+        class="hidden md:block fixed w-10 h-10 border border-primary/50 rounded-full pointer-events-none z-[9999] transition-transform duration-150 ease-out">
+    </div>
+    <div id="cursor-dot" class="hidden md:block fixed w-1.5 h-1.5 bg-accent rounded-full pointer-events-none z-[10000]">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
